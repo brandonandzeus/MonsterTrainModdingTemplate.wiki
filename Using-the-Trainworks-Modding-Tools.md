@@ -1,6 +1,6 @@
 # Using the Trainworks Modding Tools
 
-If all you want to do is add new cards and clans, you never even need to touch Harmony. The [Monster Train Modding framework](https://github.com/KittenAqua/TrainworksModdingTools) provides an easy way to add new content without jumping through hoops to get there. This tutorial will focus on setting up your project to use the framework, and future ones will discuss using its various features.
+If all you want to do is add new cards and clans, you may not even need to touch Harmony. The [Monster Train Modding framework](https://github.com/KittenAqua/TrainworksModdingTools) provides an easy way to add new content without jumping through hoops to get there. This tutorial will focus on setting up your project to use the framework, and future ones will discuss using its various features.
 
 ## Referencing the Framework
 
@@ -37,10 +37,10 @@ public class TestPlugin : BaseUnityPlugin, IInitializable
 }
 ```
 
-The `Initialize()` method will be called automatically once the modding framework's done setting itself up. **If you do anything with the framework at all, you should do it out of the Initialize() method.** Doing stuff in the `Awake()` method like we did with Harmony will probably crash your game.
+The `Initialize()` method will be called automatically once the modding framework's done setting itself up. **If you do anything with the framework at all, you should do it out of the Initialize() method.** Doing stuff in the `Awake()` method, as we did with Harmony, will probably crash your game.
 
-Run the game. Check the logs to confirm that both your plugin and the modding framework are being loaded. Then move on to the next tutorial, where we'll discuss actually making use of it. Even if you have no interest in modifying existing cards, I recommend reading through it, since it'll familiarize you somewhat with the way Monster Train constructs its cards.
+Run the game. Check the logs to confirm that both your plugin and the modding framework are being loaded. Then move on to the next tutorial, where we'll discuss actually making use of it. Even if you are not interested in modifying existing cards, I recommend reading through it since it'll familiarize you somewhat with how Monster Train constructs its cards.
 
-By the way, you can move the Harmony initialization stuff into the `Initialize()` method and delete `Awake()` now if you'd like. Even if you're not using any Harmony patches right now I'd recommend keeping it around, since Harmony patches are very versatile and make testing much, much easier. You can remove it from your release build if you're still not using any by then.
+By the way, you can move the Harmony initialization stuff into the `Initialize()` method and delete `Awake()` now if you'd like. Even if you're not using any Harmony patches right now I'd recommend keeping it around since Harmony patches are very versatile and make testing much, much easier. You can remove it from your release build if you're still not using any by then.
 
-Next: [Modifying an Existing Card](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Modifying-an-Existing-Card)
+Next: [Modifying an Existing Card](Modifying-an-Existing-Card)
