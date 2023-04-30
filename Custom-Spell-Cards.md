@@ -4,7 +4,7 @@ If you haven't yet, it's **highly recommended** that you at least read through t
 
 In this tutorial, we'll create several increasingly complex spell cards. For now, we'll add them to Stygian. Once we finish the custom clan tutorial, we'll move them into that clan instead.
 
-## Not Horn Break (A damaging card with the Piercing Trait)
+## Not Horn Break
 
 The first spell we're going to make is Not Horn Break. It's a card that deals 5 damage and has the Piercing trait. It will also use fully custom (non-animated) art.
 
@@ -248,6 +248,126 @@ Some interesting things to go over.
 - `CostType`: You can set a cost type for a card. This can either be `Default`, `ConsumeRemainingEnergy` (X cost card), or `NonPlayable`. Note that setting `NonPlayable` is not enough to make the card non-playable weirdly.
 - `TraitBuilders`: If you were wondering how to make a card actually non-playable, it's done through a CardTrait. Here we use `CardTraitUnplayable` to make the card really non-playable.
 
-So add this card to your initial deck and give it a whirl. You may notice the card looks different than other cards. CardTraits can also change the look of a card, and CardTriggers are able to as well!
+So add this card to your initial deck and give it a whirl. You may notice the card looks different than other cards. CardTraits can also change a card's look, and CardTriggerEffects can as well!
+
+## Icy Boost.
+The final card in this tutorial will touch on another aspect of cards, applying buffs to other cards. In previous cards, we applied buffs to units and a buff to the pyre. Some examples of cards that upgrade other cards are Channelsong, Gifts for a Guard, and Bounding Echos. These cards change some aspects of other cards in some way. Internally, these cards apply a `CardUpgrade` to another card. `CardUpgrades` can change anything about a card, such as Adding Triggers, Changing the amount of damage a card does, Reducing the cost of a card, and Applying new Traits to a card. The sky's the limit! 
+
+`CardUpgrades` can sometimes be temporary (lasting a single battle) or permanent (applied for the rest of the run).  We can also restrict cards from receiving the `CardUpgrade` through a `CardUpgradeMask`. `CardUpgradeMasks` allow you to restrict upgrades to a specific set of cards or cards fulfilling certain conditions. You can also blacklist and whitelist cards.
+
+So with that, let's make a card that utilizes these two concepts CardUpgrade and CardUpgradeMask.
+
+This card is called Icy Boost. For just 2 ember, all Spell Cards in your hand gain 30 magic power, cost 2 ember less and became Frozen. For such a deal we can't allow the player to abuse immediately, so let's also make this card Consume.
+
+Let's dive into the code. There's a lot of it, but we will cover it piece by piece.
+
+```
+var bannedCardPool = new CardPoolBuilder
+{
+    CardPoolID = TestPlugin.GUID + "_IcyBoostCardUpgradeMaskBannedPool",
+    CardIDs =
+    {
+        VanillaCardIDs.UnleashtheWildwood,
+        VanillaCardIDs.AdaptiveMutation,
+    }
+}.Build();
+
+var onlyDamagingHealingSpells = new CardUpgradeMaskDataBuilder
+{
+    CardUpgradeMaskDataID = TestPlugin.GUID + "_IcyBoostCardUpgradeMask",
+    CardType = CardType.Spell,
+    RequiredCardEffectsOperator = CardUpgradeMaskDataBuilder.CompareOperator.Or,
+    RequiredCardEffects =
+    {
+        "CardEffectDamage",
+        "CardEffectHeal",
+        "CardEffectHealAndDamageRelative"
+    },
+    DisallowedCardPools = { bannedCardPool },
+};
+
+var cheapen = new CardUpgradeDataBuilder
+{
+    UpgradeID = TestPlugin.GUID + "_IcyBoostCardUpgrade",
+    BonusDamage = 30,
+    BonusHeal = 30,
+    CostReduction = 2,
+    XCostReduction = 2,
+    TraitDataUpgradeBuilders =
+    {
+        new CardTraitDataBuilder
+        {
+            TraitStateType = typeof(CardTraitFreeze),
+        }
+    },
+    FiltersBuilders =
+    {
+        onlyDamagingHealingSpells,
+    }
+};
+
+new CardDataBuilder
+{
+    CardID = TestPlugin.GUID + "_IcyBoost",
+    Name = "Icy Boost",
+    Description = "Apply +[effect0.upgrade.bonusdamage] [magicpower], -[effect0.upgrade.costreduction][ember], and [permafrost] to spells in hand.",
+    Cost = 2,
+    Rarity = CollectableRarity.Common,
+    TargetsRoom = true,
+    Targetless = true,
+    ClanID = VanillaClanIDs.Stygian,
+    AssetPath = "assets/icyboost.png",
+    CardPoolIDs = { VanillaCardPoolIDs.MegaPool },
+    EffectBuilders =
+    {
+        new CardEffectDataBuilder
+        {
+            EffectStateType = typeof(CardEffectAddTempCardUpgradeToCardsInHand),
+            TargetMode = TargetMode.Hand,
+            TargetTeamType = Team.Type.Monsters,
+            ParamCardUpgradeDataBuilder = cheapen,
+        }
+    },
+    TraitBuilders =
+    {
+        new CardTraitDataBuilder
+        {
+            TraitStateType = typeof(CardTraitExhaustState),
+        }
+    }
+}.BuildAndRegister();
+```
+
+Wow, that is a mouthful. Let's start the explanation variable by variable.
+
+- `bannedCardPool`: This is a CardPool; much like in the other cards where we added them to the MegaPpool, we can create our own specialized CardPools containing a specific set of cards. Here we don't want to apply this upgrade to cards that do a full heal.
+- `onlyDamagingHealingSpells`: Here's our `CardUpgradeMaskData`. It's an appropriately named variable that will define a `CardUpgradeMaskData` to target only Damaging and Healing Spell Cards
+- `onlyDamagingHealingSpells.CardType`: Important to set the Card Type. Otherwise, cards like Self-Mutilation, which is `CardType.Blight` can be upgraded... Yikes!
+- `onlyDamagingHealingSpells.RequiredCardEffectsOperator`: We want to filter out any cards that do not have any of these CardEffects. This, combined with `RequiredCardEffects`, will specify any Card with `CardEffectDamage`, `CardEffectHeal`, or `CardEffectHealAndDamageRelative`. Do not forget to set the Operator; otherwise, you may get unintended behavior.
+- `onlyDamagingHealingSpells.DisallowedCardPools`: Here's where we use the CardPool we just defined. We now restrict UnleashtheWildwood and AdaptiveMutation from receiving this upgrade.
+- `cheapen`: Here's a new Builder for you, a `CardUpgradeDataBuilder`. Again CardUpgrades can do many things, so this Builder is pretty big. Let's go over the fields set.
+- `cheapen.UpgradeID`: It is important to set this; it is a unique ID for the upgrade so the game can find it.
+- `cheapen.BonusDamage`, `cheapen.BonusHeal`: This is usually the amount of damage and healing to add to the Card. These are set together. If you wanted to lower the damage, these values can be negative.
+- `cheapen.CostReduction`, `cheapen.XCostReduction`: This is the amount of ember cost reduction to apply. It can be negative to increase the cost of the card. Again these two values are set to the same value usually.
+- `cheapen.TraitDataUpgradeBuilders`: Here is the field to add Traits to the cards the CardUpdate is applied to. Here we use `CardTraitFreeze` to make the cards frozen afterward.
+- `cheapen.FiltersBuilders`: Lastly, we add our `CardUpgradeMask` to restrict our upgrade to being applied to only the cards we want.
+- `Description`: You are able to reference data from the CardUpdate to make your card's description. CardUpgrades do not add themselves to the description.
+- `EffectBuilders`: Here, we use a new `CardEffect` that specifically deals with CardUpgrades. `CardEffectAddTempCardUpgradeToCardsInHand` does exactly what it states. This CardEffect takes a CardUpgrade and applies it to cards matching the CardUpdateMask. We set the TargetMode to target the hand and give it the CardUpdate to apply.
+- `TraitBuilders`: Last but not least, we want to give the card Consume. If you guess that Consume is handled through a CardTrait, congrats! The CardTrait for consume is named `CardTraitExhaustState`.
+
+Congrats now. Add it to your deck and try it out. 
+
+Pat yourself on the back as you've made 5 cards. Most cards in Monster Train follow these Effects and Triggers, so you can make just about any card in the game now. Not that this doesn't handle all of the bases, but now you have the tools to figure out the rest. With AssetStudio and some research, you can now do just about anything you want with cards!
+
+To summarize, you should now know the following aspects about cards:
+
+1. CardTraits and how to design a card with a few specific Card Traits Frozen, Exhaust, and Piercing.
+2. How to make a damaging spell card.
+3. How to make a card that adds status effects.
+4. How to make a card with a scaling effect.
+5. How to buff a unit or your Pyre with a Card
+6. How to make a card with a trigger.
+7. How to make a card upgrade with a mask.
+8. How to apply a card upgrade to cards in hand.
 
 Next: [Custom Monster Cards](Custom-Monster-Cards)
