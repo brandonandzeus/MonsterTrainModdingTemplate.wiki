@@ -141,7 +141,7 @@ Add it to your starter deck to make sure it works, then move on to the next card
 
 ## Play Other Cards
 
-For this tutorial's next card, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low cost of 2 energy, you can give one of your monsters +2 attack *per card played this battle.* It serves as an introduction to scaling effects.
+For this tutorial's next card, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low cost of 2 energy, you can give one of your monsters +2 attack *per card played in this battle.* It serves as an introduction to scaling effects.
 
 As usual, download the art from [here](https://i.postimg.cc/CLnv4fJS/playothercards.png), then gaze upon the code below.
 
@@ -184,7 +184,7 @@ new CardDataBuilder
 This sort of scheme is generally how the game handles variable effects. Let's go over the things that changed:
 
 - `Description`: You know how some cards have sprites in their descriptions, like for, say, the attack symbol? This is how it's done.
-- `TraitBuilders`: Now's a good time to point out that any builders nested inside of another builder will build automatically when the outermost one is built. That's why we didn't have to worry about calling `Build()` on the EffectBuilder from Give Everyone Armor, and also why we don't have to do it here.
+- `TraitBuilders`: Now's a good time to point out that any builders nested inside of another builder will build automatically when the outermost one is built. That's why we didn't have to worry about calling `Build()` on the EffectBuilder from Give Everyone Armor and also why we don't have to do it here.
 - `ParamTrackedValue`: This is the variable the card will use to scale its effect. If you want to use one that doesn't already exist in vanilla, you'll have to implement it yourself (which is not straightforward and will be covered in a future tutorial). In this case, we use AnyCardPlayed, which you may be shocked to hear triggers any time a card is played.
 - `ParamEntryDuration`: How long the value should be tracked for. This is where you put whether you want it to count cards played this turn or this battle. We want this battle.
 - `ParamInt`: The purpose of this field, as with effects, varies by trait type. In this case, it's how much damage the card gains when its trigger is triggered.
@@ -194,5 +194,60 @@ You may have noticed we omitted ParamInt from CardEffectDataBuilder; not to worr
 
 Add it to your starting deck, hop into a battle, play other cards, and notice how the card gradually ramps up in damage.
 
+## Pyre Sharpener
+The next card touches on cards with triggers. So far, all the cards have only had effects that play when you play the card in battle. You can add triggers to a card to have different effects play when the trigger's condition is met. Triggers on cards are represented with a `CardTriggerEffectData` instance. A `CardTriggerEffectData` has a Trigger type and a list of `CardEffectData` for the CardEffects to play when the Trigger is triggered.
+
+With that, let's make a card that has a Reserve trigger that gives your pyre +3 attack.  If you recall, Reserve triggers at the end of the turn if the card is in your hand. The card is also unplayable, meaning you can't play this card like other cards. This card's name is called Pyre Sharpener.
+
+```
+var sharpenPyre = new CardEffectDataBuilder
+{
+    EffectStateType = typeof(CardEffectBuffDamage),
+    TargetMode = TargetMode.Pyre,
+    TargetTeamType = Team.Type.Monsters,
+    ParamInt = 3,
+};
+
+var trigger = new CardTriggerEffectDataBuilder
+{
+    TriggerID = TestPlugin.GUID + "_PyreSharpenerReserve",
+    Trigger = CardTriggerType.OnUnplayed,
+    Description = "Apply +[effect0.power][attack] to your Pyre.",
+    CardEffectBuilders = { sharpenPyre },
+};
+
+new CardDataBuilder
+{
+    CardID = TestPlugin.GUID + "_PyreSharpener",
+    Name = "Pyre Sharpener",
+    CostType = CardData.CostType.NonPlayable,
+    Cost = 0,
+    Rarity = CollectableRarity.Common,
+    TargetsRoom = true,
+    Targetless = true,
+    ClanID = VanillaClanIDs.Stygian,
+    AssetPath = "assets/pyresharpener.png",
+    CardPoolIDs = { VanillaCardPoolIDs.MegaPool },
+    TriggerBuilders = { trigger },
+    TraitBuilders =
+    {
+        new CardTraitDataBuilder
+        {
+            TraitStateType = typeof(CardTraitUnplayable),
+        }
+    }
+}.BuildAndRegister();
+```
+
+Some interesting things to go over.
+- `sharpenPyre`: Just noting that you don't have to shove everything into `new CardDataBuilder` if you find that the nesting is too deep, feel free to split your cards into multiple variables and then use them later. Here we see another use of `CardEffectBuffDamage` and is an example of how to target the Pyre itself!
+- `trigger`: Here's something new. A `CardTriggerEffectDataBuilder` this class will build the `CardTriggerEffectData` for us when built.
+- `trigger.TriggerID`: We give the `CardTriggerEffect` a unique ID. Just like cards, triggers have an id, which the framework uses to generate a unique localization key for the trigger description.
+- `trigger.Trigger`: This is the in-game trigger type. Reserve corresponds to `CardTriggerType.OnUnplayed` for a full list of CardTriggerTypes available look up `CardTriggerType` in your C# decompiler.
+- `trigger.Description`: You may notice that triggers can have descriptions! Triggers will add themselves to the Card text, so there's no need to set Description in CardEffectDataBuilder this time. It's better to set the description within the trigger as you can properly use the substitution text `[effect0.power]` here.
+- `CostType`: You can set a cost type for a card. This can either be `Default`, `ConsumeRemainingEnergy` (X cost card), or `NonPlayable`. Note that setting `NonPlayable` is not enough to make the card non-playable weirdly.
+- `TraitBuilders`: If you were wondering how to make a card actually non-playable, it's done through a CardTrait. Here we use `CardTraitUnplayable` to make the card really non-playable.
+
+So add this card to your initial deck and give it a whirl. You may notice the card looks different than other cards. CardTraits can also change the look of a card, and CardTriggers are able to as well!
 
 Next: [Custom Monster Cards](Custom-Monster-Cards)
