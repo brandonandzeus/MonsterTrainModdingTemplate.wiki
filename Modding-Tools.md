@@ -4,9 +4,10 @@ The following are commonly used when modding, and it is recommended that you dow
 
 ## 1. Any C# decompiler
 
-A frequently used one in the Monster Train community is [dnSpy](https://github.com/0xd4d/dnSpy)
-Another option is [ILSpy](https://github.com/icsharpcode/ILSpy)
-And yet another is [dotPeek](https://www.jetbrains.com/decompiler/)
+Here are some options on a C# decompiler
+* [dnSpy](https://github.com/0xd4d/dnSpy) frequently used by the MT community
+* [ILSpy](https://github.com/icsharpcode/ILSpy) the author uses this one.
+* [dotPeek](https://www.jetbrains.com/decompiler/)
 
 Start up the decompiler. Navigate to the `MonsterTrain_Data/Managed` folder and open up `Assembly-CSharp.dll` in it. This is the dll that contains all the code for the game. Later we'll talk about patching methods with Harmony; for now, just know that this is how you figure out *which* methods to patch.
 
