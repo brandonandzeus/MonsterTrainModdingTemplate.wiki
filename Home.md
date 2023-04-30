@@ -1,1 +1,1 @@
-Welcome to the MonsterTrainModdingTemplate wiki!
+Welcome to Monster Train modding! See the wiki sidebar for tutorials and information.
