@@ -4,9 +4,9 @@ The following are commonly used when modding, and it is recommended that you dow
 
 ## 1. Any C# decompiler
 
-A frequently used one in the Monster Train community is dnSpy: https://github.com/0xd4d/dnSpy  
-Another option is ILSpy: https://github.com/icsharpcode/ILSpy  
-And yet another is dotPeek: https://www.jetbrains.com/decompiler/
+A frequently used one in the Monster Train community is [dnSpy](https://github.com/0xd4d/dnSpy)
+Another option is [ILSpy](https://github.com/icsharpcode/ILSpy)
+And yet another is [dotPeek](https://www.jetbrains.com/decompiler/)
 
 Start up the decompiler. Navigate to the `MonsterTrain_Data/Managed` folder and open up `Assembly-CSharp.dll` in it. This is the dll that contains all the code for the game. Later we'll talk about patching methods with Harmony; for now, just know that this is how you figure out *which* methods to patch.
 
@@ -14,7 +14,7 @@ If you spend some time looking around, you'll notice that the cards are nowhere 
 
 ## 2. A Unity asset explorer
 
-There's really only one good option for this right now, and it's AssetStudio: https://github.com/Perfare/AssetStudio
+There's really only one good option for this right now, and it's [AssetStudio](https://github.com/Perfare/AssetStudio)
 
 Using it's a bit unintuitive. Follow these instructions exactly.
 
@@ -28,8 +28,8 @@ Using it's a bit unintuitive. Follow these instructions exactly.
 
 ## 3. Runtime Unity Editor
 
-The Runtime Unity Editor by ManlyMarco: https://github.com/ManlyMarco/RuntimeUnityEditor
+The Runtime Unity Editor by [ManlyMarco](https://github.com/ManlyMarco/RuntimeUnityEditor)
 
 This is a BepInEx plugin. Install it as you would any other mod. Then, while in game, hit F12, and you should see a big, scary Unity GUI. This shows all the objects in the current scene. It's very convenient for both exploration and debugging.
 
-Next: [Using Harmony](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Using-Harmony)
+Next: [Using Harmony](Using-Harmony)
