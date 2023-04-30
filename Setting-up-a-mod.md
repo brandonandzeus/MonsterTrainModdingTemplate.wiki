@@ -1,6 +1,6 @@
 # Setting up a mod
 
-If you haven't yet set up the Monster Train modloader, do that first, then come back.
+If you haven't yet set up the [Monster Train modloader](https://steamcommunity.com/sharedfiles/filedetails/?id=2187468759), do that first, then come back.
 
 Before you can begin adding content, you have to set up the mod to use the modloader.
 
@@ -23,10 +23,10 @@ And lastly, if you plan on making use of the Trainworks Modding Tools, reference
 
 - TrainworksModdingTools.dll
 
-Select all referenced dlls. Right click -> set Copy Local to "No" - this will prevent Visual Studio from copying the referenced dlls to your mod folder. If you do not do this, you will duplicate the referenced dlls for absolutely no reason. Though it won't actively break anything, it will take up more hard drive space.
+Select all referenced dlls. Right-click -> set Copy Local to "No" - this will prevent Visual Studio from copying the referenced dlls to your mod folder. If you do not do this, you will duplicate the referenced dlls for absolutely no reason. Though it won't actively break anything, it will take up more hard drive space.
 
 Now we want to make it so that building the project will automatically place the dll in the workshop folder, so it doesn't need to be copied over manually every time you rebuild.
-Unfortunately Visual Studio is slightly unkind to netstandard projects, so we'll need to edit the .csproj file manually.
+Unfortunately, Visual Studio is slightly unkind to netstandard projects, so we'll need to edit the .csproj file manually.
 Open the .csproj in your preferred text editor.
 Find `<OutputPath>` and change it to `<OutDir>`. Inside the tag, change the path so it builds to a subfolder of the Monster Train workshop directory. Something like `C:\Program Files (x86)\Steam\steamapps\workshop\content\1102190\MyMod\plugins`. Note that you need to have a `plugins` folder, or the modloader won't acknowledge your mod.
 
@@ -34,7 +34,7 @@ Build the project, navigate to that folder, and confirm that everything looks li
 
 ## Setting up the mod
 
-Now that Visual Studio's squared away, you need to actually add in the base code that'll get the modloader to load your mod. The Monster Train modloader is based on BepInEx; this tutorial assumes no prior knowledge, but if you've worked with it before then you probably already know how to set it up. For those who don't:
+Now that Visual Studio's squared away, you need to actually add in the base code that'll get the modloader to load your mod. The Monster Train modloader is based on BepInEx; this tutorial assumes no prior knowledge, but if you've worked with it before, you probably already know how to set it up. For those who don't:
 
 1. Add the following statements to the top of your file:
 
@@ -81,4 +81,4 @@ public class TestPlugin : BaseUnityPlugin
 
 Confirm that this builds, then launch the game and confirm that it is detecting and loading your plugin; if it is, it'll say so in the console or log.
 
-Next: [Modding Tools](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Modding-Tools)
+Next: [Modding Tools](Modding-Tools)
