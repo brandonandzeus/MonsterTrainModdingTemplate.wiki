@@ -11,7 +11,10 @@
     * [Custom Enhancers](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Custom-Enhancers)
     * [Custom Clans](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Custom-Clans)
     * [Fleshing Out a Champion](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Fleshing-Out-a-Champion)
-  * [Adding Assets](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Adding-Assets)
-  * [Adding Custom Localization](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Adding-Custom-Localization)
-  * [Animated Custom Character](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Animated-Custom-Character)
-  * [Running modded and unmodded game with shortcuts](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Running-modded-and-unmodded-game-with-shortcuts)
+  * Advanced Tutorials
+    * [Custom Status Effects](Custom-Status-Effects)
+    * [Adding Assets](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Adding-Assets)
+    * [Adding Custom Localization](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Adding-Custom-Localization)
+    * [Animated Custom Character](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Animated-Custom-Character)
+  * Misc
+    * [Running modded and unmodded game with shortcuts](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Running-modded-and-unmodded-game-with-shortcuts)
