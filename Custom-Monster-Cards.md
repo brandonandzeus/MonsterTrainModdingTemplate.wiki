@@ -317,14 +317,14 @@ var character = new CharacterDataBuilder
 
 I'll only note the interesting things here; by now, this should be routine :)
 
-`Trigger`: Harvest internally is `CharacterTriggerData.Trigger.AnyUnitDeathOnFloor`
-`RoomModifierDataBuilder`: RoomModifiers are represented with a `RoomModifierData`, which is part of `CharacterData`
-`RoomModifierStateType`: This should be a class type that inherits from `RoomStateModifierBase` here. We use the class `RoomStateStatusEffectDamageModifier`, which you can look up the implementation in your C# decompiler.
-`RoomModifierID`: Much like with other things, a unique ID is required. Again this generates unique localization keys.
-`Description`: RoomModifiers add their description text to the card. If you also have a trigger, the text isn't very nice looking, so include two <br>s to separate the texts.
-`DescriptionInPlay`: This is a separate description when the room modifier is active. It is used in the tooltip for the RoomModifier icon.
-`ParamInt`: This is used in `RoomStateStatusEffectDamageModifier` to modify the damage amount. The class name is a misnomer; it just gives units with the status effect additional Attack damage.
-`ParamStatusEffects`: Only statusID is used here to identify which status effect the room modifier targets.
+- `Trigger`: Harvest internally is `CharacterTriggerData.Trigger.AnyUnitDeathOnFloor`
+- `RoomModifierDataBuilder`: RoomModifiers are represented with a `RoomModifierData`, which is part of `CharacterData`
+- `RoomModifierStateType`: This should be a class type that inherits from `RoomStateModifierBase` here. We use the class `RoomStateStatusEffectDamageModifier`, which you can look up the implementation in your C# decompiler.
+- `RoomModifierID`: Much like with other things, a unique ID is required. Again this generates unique localization keys.
+- `Description`: RoomModifiers add their description text to the card. If you also have a trigger, the text isn't very nice looking, so include two <br>s to separate the texts.
+- `DescriptionInPlay`: This is a separate description when the room modifier is active. It is used in the tooltip for the RoomModifier icon.
+- `ParamInt`: This is used in `RoomStateStatusEffectDamageModifier` to modify the damage amount. The class name is a misnomer; it just gives units with the status effect additional Attack damage.
+- `ParamStatusEffects`: Only statusID is used here to identify which status effect the room modifier targets.
 
 Here's the card.
 
