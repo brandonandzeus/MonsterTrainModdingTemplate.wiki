@@ -163,4 +163,10 @@ The last step make sure our ChampionCardDataBuilder knows about the CardUpgradeT
             }.BuildAndRegister(0);
 ```
 
-And there you have it now visit the forge and you should be able to choose this singular upgrade path.
+And there you have it now. Visit the forge, and you should be able to choose this singular upgrade path.
+
+This concludes the easy part of this tutorial. You should have everything needed to make a clan now! Yay!
+
+If you wish to move on we will now take an even deeper dive into the codebase and now start work on Custom Effects, this will get into nitty-gritty details of the codebase but will truly make a clan stand out.
+
+If you wish [Custom Status Effects](Custom-Status-Effects).
