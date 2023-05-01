@@ -8,6 +8,7 @@
     * [Custom Spell Cards](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Custom-Spell-Cards)
     * [Custom Monster Cards](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Custom-Monster-Cards)
     * [Custom Relics](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Custom-Relics)
+    * [Custom Enhancers](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Custom-Enhancers)
     * [Custom Clans](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Custom-Clans)
     * [Fleshing Out a Champion](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Fleshing-Out-a-Champion)
   * [Adding Assets](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki/Adding-Assets)
