@@ -124,4 +124,4 @@ new CollectableRelicDataBuilder
 
 That's all there is to it. Now add it to your run, and try modifying ParamInt to see if you can get the effect not to trigger.
 
-Next: [Custom Enhancers](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Enhancers)
+Next: [Custom Enhancers](Custom-Enhancers)
