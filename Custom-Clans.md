@@ -26,12 +26,12 @@ class TestClan
             Description = "Test Clan Description",
             SubclassDescription = "Test Clan Sub Description",
             CardStyle = ClassCardStyle.Stygian,
-            IconAssetPaths = new List<string>
+            IconAssetPaths =
             {
-                "assets/testclan-small.png",  //It can be - or _ depending the name of the image you downloaded
-                "assets/testclan-large.png",  //It can be - or _ depending the name of the image you downloaded
-                "assets/testclan-large.png",  //It can be - or _ depending the name of the image you downloaded
-                "assets/testclan-silhouette.png" //It can be - or _ depending the name of the image you downloaded
+                "assets/testclan-large.png",
+                "assets/testclan-large.png",
+                "assets/testclan-large.png",
+                "assets/testclan-silhouette.png"
             },
             UiColor = new Color(0.1f, 0.8f, 0.8f, 1f),
             UiColorDark = new Color(0.05f, 0.5f, 0.5f, 1f),
@@ -42,15 +42,15 @@ class TestClan
 
 Notice how before the builder, we create a static readonly string ID. As I said, we're setting it aside; we'll want to use it later. Onto the ClassDataBuilder! Let's go through it one line at a time.
 
-- `ClassID`: Like the ID field of every other builder, this must be unique.
-- `Name`: Like the name field of every other builder, this sets it for all languages. For localization support see the custom localization tutorial.
-- `Description`: Displayed on the clan select screen if you're threatening to select it as your main clan.
-- `SubclassDescription`: Displayed on the clan select screen if you're threatening to select it as your allied clan.
-- `CardStyle`: Choose who you want your clan's cards to look like. We'll change this later, but for now let's just make our cards look like Stygian.
-- `IconAssetPaths`: Always a list of size four. In order: small icon, medium icon, large icon, silhouette icon. Like I said, for this example  we're only using the large and silhouette icons.
+- `ClassID`: Like the ID field of most of the other builders, this must be unique.
+- `Name`: Like the name field of every other builder, this sets it for all languages.
+- `Description`: Displayed on the clan select screen if selected as your main clan.
+- `SubclassDescription`: Displayed on the clan select screen if selected as your allied clan.
+- `CardStyle`: Choose who you want your clan's cards to look like. We'll change this later, but for now, let's just make our cards look like Stygian.
+- `IconAssetPaths`: Always a list of size four. In order: small icon, medium icon, large icon, silhouette icon. As I said, for this example, we're only using the large and silhouette icons.
 - `UiColor` and `UiColorDark`: Used in a few places to highlight certain UI elements with a clan-specific flair.
 
-And that's it! Clans sure are easy, right? So let's just boot up the game, start a run, and CRASH. Unfortunately clans require a bit more than just this to work. Let's move onto the next step.
+And that's it! Clans sure are easy, right? So let's just boot up the game, start a run, and CRASH. Unfortunately, clans require a bit more than just this to work. Let's move on to the next step.
 
 ## Test Clan Banner
 
@@ -63,33 +63,42 @@ If your clan has no associated banner, it will crash as soon as you click the pl
 [Glow](https://i.postimg.cc/MH7v8MW1/Test-Clan-Banner-Glow.png)  
 [Minimap](https://i.postimg.cc/prbp7Yt2/Test-Clan-Banner-Minimap.png)
 
-First we'll make a card pool for our banner:
+First, we'll make a card pool for our banner:
 
 ```
-CardPool cardPool = UnityEngine.ScriptableObject.CreateInstance<CardPool>();
-var cardDataList = (Malee.ReorderableArray<CardData>)AccessTools.Field(typeof(CardPool), "cardDataList").GetValue(cardPool);
-cardDataList.Add(CustomCardManager.GetCardDataByID(BlueEyesWhiteDragon.ID));
-cardDataList.Add(CustomCardManager.GetCardDataByID(DragonCostume.ID));
+CardPool cardPool = new CardPoolBuilder
+{
+    CardPoolID = TestPlugin.GUID + "_BannerUnits",
+    CardIDs =
+    {
+        BlueEyesWhiteDragon.ID,
+        DragonCostume.ID,
+    },
+}.BuildAndRegister();
+
+
 ```
 
-You can add any number of cards to this `cardDataList`, and they'll get added to the pool for your banner. 
+You can add any number of cards to this Pool, and they'll get added to the pool for your banner. 
 
 A banner is an example of a Reward Node. Reward Nodes hold RewardData, which in this case will be the "pick a unit from this pool" reward.
 
 ```
 new RewardNodeDataBuilder()
 {
-    RewardNodeID = ID,
-    MapNodePoolIDs = new List<string> 
+    RewardNodeID = TestPlugin.GUID + "_Banner",
+    MapNodePoolIDs =
     {
         VanillaMapNodePoolIDs.RandomChosenMainClassUnit,
         VanillaMapNodePoolIDs.RandomChosenSubClassUnit
     },
     Name = "Test Clan Banner",
     Description = "Offers units from the illustrious Test Clan",
-    RequiredClass = CustomClassManager.GetClassDataByID(TestClan.ID),
+    RequiredClassID = TestClan.ID,
+    ControllerSelectedOutline = "assets/TestClanBanner_ControllerSelectedOutline.png",
     FrozenSpritePath = "assets/TestClanBanner_Frozen.png",
     EnabledSpritePath = "assets/TestClanBanner_Enabled.png",
+    EnabledVisitedSpritePath = "assets/TestClanBanner_Enabled_Visited.png",
     DisabledSpritePath = "assets/TestClanBanner_Disabled.png",
     DisabledVisitedSpritePath = "assets/TestClanBanner_Disabled_Visited.png",
     GlowSpritePath = "assets/TestClanBanner_Glow.png",
@@ -98,18 +107,18 @@ new RewardNodeDataBuilder()
     SkipCheckInBattleMode = true,
     OverrideTooltipTitleBody = false,
     NodeSelectedSfxCue = "Node_Banner",
-    RewardBuilders = new List<IRewardDataBuilder>
+    RewardBuilders =
     {
         new DraftRewardDataBuilder()
         {
             DraftRewardID = RewardID,
-            _RewardSpritePath = "assets/TestClanBanner_Enabled.png",
-            _RewardTitleKey = "Test Clan Banner",
-            _RewardDescriptionKey = "Choose a card!",
+            AssetPath = "assets/TestClanBanner_Enabled.png",
+            Name = "Test Clan Banner",
+            Description = "Choose a card!",
             Costs = new int[] { 100 },
-            _IsServiceMerchantReward = false,
+            IsServiceMerchantReward = false,
             DraftPool = cardPool,
-            ClassType = (RunState.ClassType)7,
+            ClassType = RunState.ClassType.MainClass | RunState.ClassType.SubClass | RunState.ClassType.NonClass,
             DraftOptionsCount = 2,
             RarityFloorOverride = CollectableRarity.Uncommon
         }
@@ -117,57 +126,57 @@ new RewardNodeDataBuilder()
 }.BuildAndRegister();
 ```
 
-Skipping the obvious fields this time, since there are a lot of them.
+Skipping the obvious fields this time since there are a lot of them.
 
-- `MapNodePoolIDs`: The game pulls reward nodes from node pools. In actuality how it works is slightly different, but from our perspective it's easiest to think of it like that. These pools hold all the game's banners, and when the game goes to pick one, it chooses the one matching the current clan. If you were to register multiple banners for a single clan, they'd both be able to show up at these banner nodes.
-- `RequiredClass`: Remember how I made a big deal out of us setting aside `TestClan.ID` earlier? This is only the first of many times we'll use it.
-- `___SpritePath`: Banners have a ton of sprites to fill in. Frozen is for banners in future zones, enabled is for banners in your current zone, disabled is for when you choose the other path (at that point you can no longer choose it), and DisabledVisited is after you pick a unit from it. The glow's the highlight you get for hovering over it, the map icon is for the main map and the minimap icon is for the minimap.
-- `SkipCheckInBattleMode`: When you click to start a battle, if you haven't yet visited this node, the game will bother you with a "hey you haven't visited here yet" alert. If this is set to true, it won't display that in Hell Rush. If you're not sure what to put, just know that for banners, this should be true. There's also a `SkipCheckIfFullHealth`, but since we want it to be false and it defaults to false we left it off here.
+- `MapNodePoolIDs`: The game pulls reward nodes from node pools. In actuality, how it works is slightly different, but from our perspective, it's easiest to think of it like that. These pools hold all the game's banners, and when the game goes to pick one, it chooses the one matching the current clan. If you were to register multiple banners for a single clan, they'd both be able to show up at these banner nodes.
+- `RequiredClassID`: Remember how I made a big deal out of us setting aside `TestClan.ID` earlier? This is only the first of many times we'll use it.
+- `___SpritePath`: Banners have a ton of sprites to fill in. Frozen is for banners in future zones, enabled is for banners in your current zone, disabled is for when you choose the other path (at that point, you can no longer choose it), and DisabledVisited is after you pick a unit from it. The glow's the highlight you get for hovering over it, the map icon is for the main map, and the minimap icon is for the minimap.
+- `SkipCheckInBattleMode`: When you click to start a battle, if you haven't yet visited this node, the game will bother you with a "Hey, you haven't visited here yet" alert. If this is set to true, it won't display that in Hell Rush. If you're unsure what to put, just know that this should be true for banners. There's also a `SkipCheckIfFullHealth`, but since we want it to be false and it defaults to false, we left it off here.
 - For the other (non-textual) fields, what we set is the same across all banners.
 
 Surely now we'll be able to start a run with our new clan, right? WRONG. Of course not. We don't have a champion yet!
 
 ## Test Clan Champion
 
-For this tutorial we're going to create the minimum champion necessary to get us into a run. We'll flesh out its abilities more in the next one.
+For this tutorial, we will create the minimum champion necessary to get us into a run. We'll flesh out its abilities more in the next one.
 
-Champions are just monster cards with a few extra whistles. As far as art assets go, we need [card art](https://i.postimg.cc/Y9q57jQT/kaqua.png), [character art](https://i.postimg.cc/KcVs40n9/kaqua-character.png), and [a champion icon.](https://i.postimg.cc/NMJWjY4F/kaqua-icon.png) We're going to create this in two steps. First, the CharacterData:
+Champions are just monster cards with a few extra whistles. We're going to create this in two steps. First, the CharacterData:
 
 ```
 var championCharacterBuilder = new CharacterDataBuilder
 {
     CharacterID = CharID,
-    Name = "K.Aqua",
+    Name = "Slimeboy",
     Size = 1,
     Health = 10,
     AttackDamage = 5,
-    AssetPath = "assets/kaqua_character.png"
+    AssetPath = "assets/slimeboy-character.png"
 };
 ```
 
-Like I said, as simple as we can make it. Notice how we aren't calling `BuildAndRegister()` on it. No harm if you do, but that'll happen implicitly when we build the next step, so no point in repeating work. Next let's do the card part of it. For champions, we use a special `ChampionCardDataBuilder`:
+As I said, as simple as we can make it. Notice how we aren't calling `BuildAndRegister()` on it. No harm if you do, but that'll happen implicitly when we build the next step, so no point in repeating work. Next, let's do the hard part of it. For champions, we use a special `ChampionCardDataBuilder`:
 
 ```
 new ChampionCardDataBuilder()
 {
     Champion = championCharacterBuilder,
-    ChampionIconPath = "assets/kaqua.png",
-    StarterCardData = CustomCardManager.GetCardDataByID(VanillaCardIDs.Torch),
+    ChampionIconPath = "assets/slimeboy-character.png",
+    StarterCardID = VanillaCardIDs.Torch,
     CardID = ID,
-    Name = "K.Aqua",
+    Name = "Slimeboy",
     ClanID = TestClan.ID,
-    AssetPath = "assets/kaqua.png"
-}.BuildAndRegister();
+    AssetPath = "assets/slimeboy.png"
+}.BuildAndRegister(0);
 ```
 
 A few things to point out here.
 
-- `Champion`: This is a *builder,* not a full character. Specifically it's the CharacterDataBuilder for your champion's character which we just made two minutes ago.
+- `Champion`: This is a *builder,* not a full character. Specifically, it's the CharacterDataBuilder for your champion's character, which we made two minutes ago.
 - `ChampionIconPath`: Regular CardDataBuilders didn't have this field! Like all other asset paths, it's relative to your plugin dll.
-- `StarterCardData`: The name says it all. Fun fact: as you can see in this example, the card doesn't need to be marked with a starter card rarity, and the clan doesn't matter.
+- `StarterCardID`: The name says it all. Fun fact: as you can see in this example, the card doesn't need to be marked with a starter card rarity, and the clan doesn't matter.
 - You may notice the omission of several fields. "Why, this is much simpler than Blue-Eyes White Dragon was!", you may exclaim. Because champion cards are guaranteed to be monster cards, the ChampionCardDataBuilder can handle the obvious parts for us. This is all that's needed to put our champion in the game.
 
-This time, if you build, boot up the game, and start a run, you'll actually make it in! Don't visit any champ upgrade stations, though. We didn't give our champion any upgrade paths so it'll break the game. Again, we'll fill in that stuff next tutorial.
+This time, if you build, boot up the game, and start a run, you'll actually make it in! Don't visit any champ upgrade stations, though. We didn't give our champion any upgrade paths, so it'll break the game. Again, we'll fill in that stuff next tutorial.
 
 ## Filling our clan with content
 
@@ -185,21 +194,35 @@ It's not nearly enough to fill out a clan, but we should get some options for ca
 ```
 public void Initialize()
 {
-    TestClan.BuildAndRegister();
-    TestClanChampion.BuildAndRegister();
-    ModifyFrozenLance.Modify();
-    NotHornBreak.BuildAndRegister();
-    GiveEveryoneArmor.BuildAndRegister();
-    PlayOtherCards.BuildAndRegister();
-    SubtypeDragon.BuildAndRegister();
-    BlueEyesWhiteDragon.BuildAndRegister();
-    DragonCostume.BuildAndRegister();
-    AppleMorsel.BuildAndRegister();
-    Wimpcicle.BuildAndRegister();
-    TestClanBanner.BuildAndRegister();
+            // Start with the clan.
+            Clan.BuildAndRegister();
+            // Then Starter cards if using custom-made cards.
+            // Then Champions
+            Champion.BuildAndRegister();
+            ExiledChampion.BuildAndRegister();
+            // Subtypes
+            Subtypes.BuildAndRegister();
+            // Cards
+            ModifyFrozenLance.Modify();
+            NotHornBreak.BuildAndRegister();
+            GiveEveryoneArmor.BuildAndRegister();
+            PlayOtherCards.BuildAndRegister();
+            IcyBoost.BuildAndRegister();
+            PyreSharpener.BuildAndRegister();
+            FrostFury.BuildAndRegister();
+            BlueEyesWhiteDragon.BuildAndRegister();
+            DragonCostume.BuildAndRegister();
+            AppleMorsel.BuildAndRegister();
+            // Relics
+            Wimpcicle.BuildAndRegister();
+            EmberRefunder.BuildAndRegister();
+            // Enhancers
+            StealthyStone.BuildAndRegister();
+            // Banner
+            ClanBanner.BuildAndRegister();
 }
 ```
 
-There's a lot more to do with clans, but that's better saved for a future tutorial. The next one will discuss making our champion do things!
+There's much more to do with clans, but that's better for a future tutorial. The next one will discuss making our champion do things!
 
-Next: [Fleshing Out a Champion](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Fleshing-Out-a-Champion)
+Next: [Fleshing Out a Champion](Fleshing-Out-a-Champion)
