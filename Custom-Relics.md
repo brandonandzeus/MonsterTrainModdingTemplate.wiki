@@ -122,6 +122,6 @@ new CollectableRelicDataBuilder
 - `ParamInt`: This, along with `ParamTrackedValue`, `ParamCardType`, and `ParamSubtype` tells us we are looking for 4 monster cards of subtype Steward in deck.
 - `ParamComparator`: Don't forget to set this. This tells us what we want to do with ParamInt and the value fetched for ParamTrackedValue. Here we want to test if ParamTrackedValue is greater than or equal to ParamInt. In this case, we want 4 or more train stewards in the deck.
 
-That's all there is to it now add it to your run, and try modifying ParamInt to see if you can get the effect not to trigger.
+That's all there is to it. Now add it to your run, and try modifying ParamInt to see if you can get the effect not to trigger.
 
-Next: [Custom Clans](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Clans)
+Next: [Custom Enhancers](https://github.com/KittenAqua/TrainworksModdingTools/wiki/Custom-Enhancers)
