@@ -14,8 +14,8 @@
     * [Fleshing Out a Champion](Fleshing-Out-a-Champion)
   * Advanced Tutorials
     * [Custom Status Effects](Custom-Status-Effects)
-    * [Custom Card Effects](Custom-Card-Effects)
     * [Custom Card Traits](Custom-Card-Traits)
+    * [Custom Card Effects](Custom-Card-Effects)
     * [Custom Room Modifiers](Custom-Room-Modifiers)
     * [Custom Relic Effects / Mutators](Custom-Relic-Effects)
     * [Custom Triggers](Custom-Triggers)
