@@ -207,3 +207,5 @@ Lastly, change the ChampionCardDataBuilder to use Rustify as its starter.
 ```
 
 And there you have it, your first custom status effect! Again this doesn't cover all there is to status effects. I suggest you look up the vanilla status effects to see how they work, most of the code for status effects is self-contained, but as you can see from other statuses like Phased and Damage Shield, the code could be present in more places in the code base.
+
+Next: [Custom Card Traits](Custom-Card-Traits)
