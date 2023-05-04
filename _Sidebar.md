@@ -25,3 +25,4 @@
   * Misc Tutorials
     * [Adding Custom Localization](Adding-Custom-Localization)
     * [Running modded and unmodded game with shortcuts](Running-modded-and-unmodded-game-with-shortcuts)
+    * [From Trainworks V1 to Trainworks V2](Upgrade-Trainworks-Tutorial)
