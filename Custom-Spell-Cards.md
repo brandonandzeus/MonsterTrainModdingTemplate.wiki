@@ -274,7 +274,7 @@ var bannedCardPool = new CardPoolBuilder
 
 var onlyDamagingHealingSpells = new CardUpgradeMaskDataBuilder
 {
-    CardUpgradeMaskDataID = TestPlugin.GUID + "_IcyBoostCardUpgradeMask",
+    CardUpgradeMaskID = TestPlugin.GUID + "_IcyBoostCardUpgradeMask",
     CardType = CardType.Spell,
     RequiredCardEffectsOperator = CardUpgradeMaskDataBuilder.CompareOperator.Or,
     RequiredCardEffects =
