@@ -46,7 +46,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## CardTraitDataBuilder
 
-* **Property `TraitStateName` is no longer settable.** Use `TraitStateType` instead, See: `EffectStateName` in `CardEffectDataBuilder` for details why.
+* **Property `TraitStateName` is no longer settable.** Use `TraitStateType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details why.
 * **Property `ParamStatusEffects` is a list now. See `CardEffectDataBuilder` for the reason.
 * **Fixed Bug** CardTraits previously had their `ParamCardData` set to the `CardData` of where the trait was applied. This is a bug in Trainworks V1 that prevents Custom Cards with Traits that do something with `ParamCardData` not to work as expected.
 * **Property `ParamSubtype` defaults to SubtypesData_None.**
@@ -84,4 +84,62 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## ClassDataBuilder
 * **Removed Properties `MainClassStartingCards` and SubClassStartingCards`**. These are unused in the Builder and in the Monster Train source code.
-* Added new properties `CorruptionEnabled`, `StarterCardUpgrade`, `StarterCardUpgradeBuilder`, `RandomDraftEnhancerPool`, `RandomDraftEnhancerPoolBuilder`, 
+* Added new properties `CorruptionEnabled`, `StarterCardUpgrade`, `StarterCardUpgradeBuilder`, `RandomDraftEnhancerPool`, `RandomDraftEnhancerPoolBuilder`.
+
+## CollectableRelicDataBuilder
+* **Removed Property `LinkedClass`** Use `ClanID` instead. Having both was a confusing interface to indicate whether or not the relic was clanless.
+* Added new properties `IgnoreForNoRelicAchievement`, `DivineVariant`, `RelicLoreTooltipStyle`, and `RequiredDLC`.
+
+## DraftRewardDataBuilder
+* **Renamed `_RewardTitleKey`, `_RewardDescriptionKey`, and `_RewardSpritePath` to `NameKey`, `DescriptionKey`, and `AssetPath` respectively.** This is to keep consistency among other Builders.
+* **Removed `SaveManager` property.**
+* **Removed the leading _ in property names `ShowCancelOverride`, `ShowRewardFlowInEvent`, `CollectSFXCuename`, and `MerchantServiceIndex`.**
+* `NameKey` and `DescriptionKey` are now set automatically by DraftRewardID.
+* Added new property `Crystals`.
+
+## EnhancerDataBuilder
+* **Bug Fix** Use CustomEnhancerManager to query for Enhancers. The new class uses this Manager to register Enhancers. The older Builder/Manager has a bug, in which, the EnhancerData wasn't added to the GameData, causing Spell/Unit Merchants to fail to load and showing the fallback merchant when the game was reloaded.
+* **Renamed `ID` to `EnhancerID`.** This is to keep things consistent among builders. `EnhancerID` now sets `NameKey` and `DescriptionKey`.
+* **`Name` and `Description` are no longer set by default.**
+* Added `UnlockLevel`
+* Added `UpgradeBuilder` for convenience if set overrides Upgrade.
+
+## EnhancerPoolBuilder
+* NEW
+
+## MutatorDataBuilder
+* NEW
+
+## RandomChampionPoolBuilder
+* NEW
+
+## RelicEffectConditionBuilder
+* **`ParamSubtype` now defaults to SubtypesData_None.**
+
+## RelicEffectDataBuilder
+* **Property `RelicEffectClassName` is no longer settable.** Use `RelicEffectClassType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details why.
+* **Properties `TooltipBodyKey` and `TooltipTitleKey` are no longer set by default.** These shouldn't be too commonly used, and using the Class Name is a bad identifier to use since the strings can be much longer than just the class name. Again See: `EffectStateName` in `CardEffectDataBuilder`
+* **`AdditionalTooltips` is now a List instead of an Array`.** This is to keep consistency with `CardEffectDataBuilder`.
+* **`ParamCharacterSubtype` now defaults to SubtypesData_None.**
+* Added `CardTriggers`.
+* Added `ParamCardUpgradeDataBuilder`.
+* Added `ParamEnhancerPool` and `ParamEnhancerPoolBuilder`.
+* Added `ParamRandomChampionPool` and convenience builder `ParamRandomChampionPoolBuilder`.
+* Added `ExcludedTraitBuilders` convenience builder for `ExcludedTraits`.
+
+## RewardNodeDataBuilder
+* **Renamed `TooltipTitleKey` and `TooltipBodyKey` to `NameKey` and `DescriptionKey` respectively.**
+* **Property `RewardNodeID` now sets `NameKey` and `DescriptionKey`.**
+* **Renamed `RequiredClass` to `RequiredClassID` this is now the ID of the Clan. This was done to keep consistency across Builders.
+* Added `UseFormattedOverrideTooltipTitle`, `DlcHellhorgedCrystalsCost`, and `RequiredDLC`
+
+## RoomModifierDataBuilder
+* **New Soft-Required Property `RoomModifierID`. Previously RoomModifierClassName was used to set the localization keys. Using the class name to generate the key isn't a good design since it may be a long string especially if the RoomModifier is a custom class. If unset a warning message is printed.
+* **Properties `ExtraTooltipBodyKey` and `ExtraTooltipTitleKey` are no longer set by default.** This should fix this [issue](https://github.com/KittenAqua/TrainworksModdingTools/issues/130)
+* **`ParamStatusEffects` is now a list rather than an Array.**
+* **Removed Property `Icon`.** Please use property `IconPath` instead. This change was made to keep consistency with other Builders.
+* **Removed function `AddStartingStatusEffect`.** Just append to `ParamStatusEffects` instead.
+* **`ParamSubtype` now defaults to SubtypesData_None.**
+* Added `ParamCardUpgradeData` and `ParamCardUpgradeDataBuilder`.
+
+
