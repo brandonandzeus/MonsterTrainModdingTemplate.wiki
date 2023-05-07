@@ -79,3 +79,9 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 ## CharacterChatterDataBuilder
 * **NEW**
 
+## CharacterTriggerDataBuilder
+* **New required Property `TriggerID`.** This must be set to ensure unique localization keys are generated. If this is not set, an exception will be thrown. This is to prevent bugs [like this](https://github.com/KittenAqua/TrainworksModdingTools/issues/129) from happening.
+
+## ClassDataBuilder
+* **Removed Properties `MainClassStartingCards` and SubClassStartingCards`**. These are unused in the Builder and in the Monster Train source code.
+* Added new properties `CorruptionEnabled`, `StarterCardUpgrade`, `StarterCardUpgradeBuilder`, `RandomDraftEnhancerPool`, `RandomDraftEnhancerPoolBuilder`, 
