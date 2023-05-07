@@ -152,10 +152,10 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## RoomModifierDataBuilder
 
-* **New Soft-Required Property `RoomModifierID`. Previously RoomModifierClassName was used to set the localization keys. Using the class name to generate the key isn't a good design since it may be a long string especially if the RoomModifier is a custom class. If unset a warning message is printed.
+* **New Soft-Required Property `RoomModifierID`.** Previously RoomModifierClassName was used to set the localization keys. Using the class name to generate the key isn't a good design since it may be a long string especially if the RoomModifier is a custom class. If unset a warning message is printed.
 * **Properties `ExtraTooltipBodyKey` and `ExtraTooltipTitleKey` are no longer set by default.** This should fix this [issue](https://github.com/KittenAqua/TrainworksModdingTools/issues/130)
 * **`ParamStatusEffects` is now a list rather than an Array.**
-* **Removed Property `Icon`.** Please use property `IconPath` instead. This change was made to keep consistency with other Builders.
+* **Removed Property `Icon`.** Please use Property `IconPath` instead. This change was made to keep consistency with other Builders.
 * **Removed function `AddStartingStatusEffect`.** Just append to `ParamStatusEffects` instead.
 * **`ParamSubtype` now defaults to SubtypesData_None.**
 * Added `ParamCardUpgradeData` and `ParamCardUpgradeDataBuilder`.
