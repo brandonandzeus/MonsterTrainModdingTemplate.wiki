@@ -13,7 +13,7 @@ Now let's dive into the code, Again, the framework provides a Builder for this, 
 ```
 var filter = new CardUpgradeMaskDataBuilder
 {
-    CardUpgradeMaskDataID = TestPlugin.GUID + "_SteathyStoneUpgradeMask",
+    CardUpgradeMaskID = TestPlugin.GUID + "_SteathyStoneUpgradeMask",
     ExcludeNonAttackingMonsters = true,
     CardType = CardType.Monster,
     CostRange = new Vector2 { x = 0, y = 99 },
