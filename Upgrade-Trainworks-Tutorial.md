@@ -57,6 +57,25 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 * Added property `StackMode`.
 
 ## CardTriggerEffectDataBuilder
-* **New required Property `TriggerID`.** This must be set to ensure unique localization keys are generated. If this is not set an exception will be thrown. The reasons for this are to prevent bugs [like this](https://github.com/KittenAqua/TrainworksModdingTools/issues/129) from happening.
-* Added convenience function `MakeCardTrigger`.
+* **New required Property `TriggerID`.** This must be set to ensure unique localization keys are generated. If this is not set, an exception will be thrown. This is to prevent bugs [like this](https://github.com/KittenAqua/TrainworksModdingTools/issues/129) from happening.
+* Added convenience static function `MakeCardTrigger`.
+
+## CardUpgradeDataBuilder
+* **New required Property `UpgradeID`.**. Previously `UpgradeTitle` was required; it no longer is since that property is not always required.
+* **Renamed `UpgradeIconPath` to `AssetPath`. This keeps consistency with other Builders.
+* Added new properties `IsUnique`, `LickedPactDuplicateRarity`, `SourceSynthesisUnit`, and `IsUnitSynthesisUpgrade` 
+
+## CardUpgradeMaskDataBuilder
+* **New required Property `CardUpgradeMaskID`.** Not a hard requirement to set this, but technically the object should have a name.
+
+## ChampionCardDataBuilder
+* **Property `StarterCardData` renamed to `StarterCardID`.** This is to keep properties across builders consistent.
+
+## CharacterDataBuilder
+* **Property `StartingStatusEffects` is now a list.**
+* Added Property CharacterChatterDataBuilder.
+* Added new properties `BlockVisualSizeIncrease`, `BypassPactCrystalsUpgradeDataList`, `PactCrystalsRequiredCount`, `PactCrystalsVariantData`, `RemoveTriggersOnRelentlessChange`, `ValidBossAttackPhase`,
+
+## CharacterChatterDataBuilder
+* **NEW**
 
