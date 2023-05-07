@@ -11,15 +11,16 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## CardDataBuilder
 
-* **Removed Property `LinkedClass`** Use `ClanID` instead. Having both was a confusing interface to indicate whether or not the card was clanless.
+* **Removed Property `LinkedClass`**. Use `ClanID` instead. Having both was a confusing interface to indicate whether or not the card was clanless.
+* **Removed Property `FallbackData`**. Unnecessary this should set itself. 
 * **Removed functions `SetClan`** (Use `ClanID` property instead) **and `AddToCardPool`** (use `CardPoolIDs` property instead).**
-* Added `InitialKeyboardTarget` and `RequireDLC`
-* New property `StartingUpgradeBuilders` which is a convenience builder for `StartingUpgrades`
+* Added `InitialKeyboardTarget` and `RequireDLC`.
+* New property `StartingUpgradeBuilders` which is a convenience builder for `StartingUpgrades`.
 
 ## CardEffectDataBuilder
 
-* **Property `EffectStateName` is no longer settable.** Use Property `EffectStateType` instead. This is to prevent bugs like [this](https://github.com/KittenAqua/TrainworksModdingTools/issues/134) from occurring. The framework will now compute the appropriate class name from the Type info passed in. (Essentially, Vanilla Effects will output the class name, and Custom Effects will output the fully qualified class name with assembly info).
-* **Property `ParamStatusEffects` is no longer an Array.** It is now a List. Setting the parameter is now less typing.
+* **Property `EffectStateName` is no longer settable**. Use Property `EffectStateType` instead. This is to prevent bugs like [this](https://github.com/KittenAqua/TrainworksModdingTools/issues/134) from occurring. The framework will now compute the appropriate class name from the Type info passed in. (Essentially, Vanilla Effects will output the class name, and Custom Effects will output the fully qualified class name with assembly info).
+* **Property `ParamStatusEffects` is no longer an Array**. It is now a List. Setting the parameter is now less typing.
     <br>That is, instead of 
     ```
     ParamStatusEffects = new StatusEffectStackData[] {
@@ -32,9 +33,9 @@ However, API changes will break existing code, hence the newer namespaces. Most 
         new StatusEffectStackData {...}
     }
     ```
-* **Property `AdditionalTooltips` is no longer an Array**, It too is now a list.
-* **Property `ParamSubtype` now defaults to SubtypeData_None.** This was actually a required Param for many CardEffects to work and can not default to null or empty string.
-* **Property `TargetCharacterSubtype` also defaults to SubtypeData_None.** for the same reasons above.
+* **Property `AdditionalTooltips` is no longer an Array**. It too is now a list.
+* **Property `ParamSubtype` now defaults to Subtype_None.** This was actually a required Param for many CardEffects to work and can not default to null or empty string.
+* **Property `TargetCharacterSubtype` also defaults to Subtype_None.** for the same reasons above.
 * **Removed function `AddStatusEffect`** You can simply append the status effect to the end of the list.
 * New Property `ParamCardUpgradeDataBuilder` Convenience builder for `ParamCardUpgradeData`. If this is set, then it overrides the value of `ParamCardUpgradeData`
 * New Property `ParamCharacterDataBuilder` for the same reasons as above.
@@ -49,7 +50,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 * **Property `TraitStateName` is no longer settable.** Use `TraitStateType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details why.
 * **Property `ParamStatusEffects` is a list now. See `CardEffectDataBuilder` for the reason.
 * **Fixed Bug** CardTraits previously had their `ParamCardData` set to the `CardData` of where the trait was applied. This is a bug in Trainworks V1 that prevents Custom Cards with Traits that do something with `ParamCardData` not to work as expected.
-* **Property `ParamSubtype` defaults to SubtypesData_None.**
+* **Property `ParamSubtype` defaults to Subtype_None.**
 * **Property `ParamTeamType` defaults to Team.Type.Heroes.**
 * **Property `ParamFloat` defaults to 1f.**
 * Added property `ParamCardUpgradeData` and convenience builder `ParamCardUpgradeDataBuilder`.
@@ -71,6 +72,10 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 * **New required Property `CardUpgradeMaskID`.** Not a hard requirement to set this, but technically the object should have a name.
 
+## CardUpgradeTreeDataBuilder
+
+* No major changes
+
 ## ChampionCardDataBuilder
 
 * **Property `StarterCardData` renamed to `StarterCardID`.** This is to keep properties across builders consistent.
@@ -78,6 +83,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 ## CharacterDataBuilder
 
 * **Property `StartingStatusEffects` is now a list.**
+* **Removed Property `FallbackData`**.
 * Added Property CharacterChatterDataBuilder.
 * Added new properties `BlockVisualSizeIncrease`, `BypassPactCrystalsUpgradeDataList`, `PactCrystalsRequiredCount`, `PactCrystalsVariantData`, `RemoveTriggersOnRelentlessChange`, `ValidBossAttackPhase`,
 
@@ -129,16 +135,18 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## RelicEffectConditionBuilder
 
-* **`ParamSubtype` now defaults to SubtypesData_None.**
+* **`ParamSubtype` now defaults to Subtype_None.**
 
 ## RelicEffectDataBuilder
 
 * **Property `RelicEffectClassName` is no longer settable.** Use `RelicEffectClassType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details why.
 * **Properties `TooltipBodyKey` and `TooltipTitleKey` are no longer set by default.** These shouldn't be too commonly used, and using the Class Name is a bad identifier to use since the strings can be much longer than just the class name. Again See: `EffectStateName` in `CardEffectDataBuilder`
 * **`AdditionalTooltips` is now a List instead of an Array`.** This is to keep consistency with `CardEffectDataBuilder`.
-* **`ParamCharacterSubtype` now defaults to SubtypesData_None.**
+* **`ParamCharacterSubtype` now defaults to Subtype_None.**
 * Added `CardTriggers`.
 * Added `ParamCardUpgradeDataBuilder`.
+* Added `ParamCardFilterBuilder`.
+* Added `ParamCardPoolBuilder`
 * Added `ParamEnhancerPool` and `ParamEnhancerPoolBuilder`.
 * Added `ParamRandomChampionPool` and convenience builder `ParamRandomChampionPoolBuilder`.
 * Added `ExcludedTraitBuilders` convenience builder for `ExcludedTraits`.
@@ -157,7 +165,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 * **`ParamStatusEffects` is now a list rather than an Array.**
 * **Removed Property `Icon`.** Please use Property `IconPath` instead. This change was made to keep consistency with other Builders.
 * **Removed function `AddStartingStatusEffect`.** Just append to `ParamStatusEffects` instead.
-* **`ParamSubtype` now defaults to SubtypesData_None.**
+* **`ParamSubtype` now defaults to Subtype_None.**
 * Added `ParamCardUpgradeData` and `ParamCardUpgradeDataBuilder`.
 
 ## SpChallengeDataBuilder
