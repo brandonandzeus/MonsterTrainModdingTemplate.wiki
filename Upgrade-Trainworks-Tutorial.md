@@ -141,7 +141,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 * **Property `RelicEffectClassName` is no longer settable.** Use `RelicEffectClassType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details why.
 * **Properties `TooltipBodyKey` and `TooltipTitleKey` are no longer set by default.** These shouldn't be too commonly used, and using the Class Name is a bad identifier to use since the strings can be much longer than just the class name. Again See: `EffectStateName` in `CardEffectDataBuilder`
-* **`AdditionalTooltips` is now a List instead of an Array`.** This is to keep consistency with `CardEffectDataBuilder`.
+* **`AdditionalTooltips` is now a List instead of an Array.** This is to keep consistency with `CardEffectDataBuilder`.
 * **`ParamCharacterSubtype` now defaults to Subtype_None.**
 * Added `CardTriggers`.
 * Added `ParamCardUpgradeDataBuilder`.
