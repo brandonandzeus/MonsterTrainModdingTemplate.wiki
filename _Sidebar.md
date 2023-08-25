@@ -3,7 +3,7 @@
     * [Setting up a mod](Setting-up-a-mod)
     * [Modding Tools](Modding-Tools)
     * [Using Harmony](Using-Harmony)
-    * [Using the Modding Framework](Using-the-Trainworks-Modding-Tools)
+    * [Using Trainworks Modding Tools](Using-Trainworks-Modding-Tools)
   * Basic Tutorials
     * [Modifying an Existing Card](Modifying-an-Existing-Card)
     * [Custom Spell Cards](Custom-Spell-Cards)
