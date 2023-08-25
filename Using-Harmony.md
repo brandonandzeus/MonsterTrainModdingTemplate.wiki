@@ -168,4 +168,4 @@ The patch itself is pretty simple. It just returns true, always.
 If you have some cards that are still locked, you can load up the Logbook and they should be visible now.
 Most of the example code in these tutorials is pretty useless by design, but this is actually a nice patch to have around since it makes testing modded cards much easier-- without it, they'll show up as being "undiscovered" in the Logbook.
 
-Next: [Using the Trainworks Modding Tools](Using-the-Trainworks-Modding-Tools)
+Next: [Using Trainworks Modding Tools](Using-Trainworks-Modding-Tools)
