@@ -56,7 +56,7 @@ For example [here's](https://github.com/brandonandzeus/MonsterTrainGameData/blob
 
 Just use the search function in that repository to find the specific in-game item you are interested in viewing the data for. Note that references to sprites, VFX, and animations for items are not included in that repository. For that information, fall back to AssetStudio.
 
-## 3. Runtime Unity Editor
+## 4. Runtime Unity Editor
 
 The Runtime Unity Editor by [ManlyMarco](https://github.com/ManlyMarco/RuntimeUnityEditor)
 
