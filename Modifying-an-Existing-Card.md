@@ -16,7 +16,7 @@ private void ModifyFrozenLance()
 
 The first thing we need to do is find the FrozenLance CardData. Add a new using statement for `TrainworksModdingTools.Managers`. Instead of using Harmony to fetch it, we'll make the framework do it.
 
-First, we need to get Frozen Lance's ID. You could find this in-game or via AssetStudio, but the framework defines a number of constants for us, so we'll use those instead. Add another using statement for `TrainworksModdingTools.Constants`.
+First, we need to get Frozen Lance's ID. You could find this in-game or via AssetStudio, but the framework defines a number of constants for us, so we'll use those instead. Add another using statement for `TrainworksModdingTools.ConstantsV2`.
 
 To get the ID:
 `string frozenLanceID = VanillaCardIDs.FrozenLance;`
@@ -38,7 +38,7 @@ Let's get started.
 
 ## Adding Piercing
 
-Piercing is what's known as a CardTrait. CardTraits modify the behavior of a Card. Some examples of CardTraits are Offering, Consume, Infused, Holdover, and Permafrost. Piercing, in particular, is a very easy CardTrait to add since the data for this particular CardTrait doesn't use any parameters. All we need to do is create a new `CardTraitData`, set its `traitStateName` field via a call to `Setup` for the Piercing CardTrait, and add it to Frozen Lance's CardTraits list. The CardTrait type name for Piercing is `CardTraitIgnoreArmor`. You can look this class up in your C# decompiler, but it isn't interesting.
+Piercing is what's known as a CardTrait. CardTraits modify the behavior of a Card. Some examples of CardTraits are Offering, Consume, Infused, Holdover, and Permafrost. Piercing, in particular, is a very easy CardTrait to add since the data for this particular CardTrait doesn't use any of the fields from the `CardTraitData` class. All we need to do is create a new `CardTraitData`, set its `traitStateName` field via a call to `Setup` for the Piercing CardTrait, and add it to Frozen Lance's CardTraits list. The associated CardTrait type name for Piercing is `CardTraitIgnoreArmor`. You can look this class up in your C# decompiler, but it isn't interesting.
 
 ```
 var piercingTrait = new CardTraitData();
@@ -46,7 +46,7 @@ piercingTrait.Setup("CardTraitIgnoreArmor");
 frozenLanceData.GetTraits().Add(piercingTrait);
 ```
 
-Piercing is nice because it doesn't require reflection to make. Other traits can be a bit tougher, but they will be plenty doable once we cover the basics of using Harmony to set private fields.
+As mentioned above, Piercing is nice because adding this particular trait doesn't require reflection. Other traits can be a bit tougher, but they will be plenty doable once we cover the basics of using Harmony to set private fields.
 
 ## Modifying damage
 
